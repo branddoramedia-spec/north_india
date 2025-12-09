@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>North India Life Sciences - Digital Audit Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Custom Font Import */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #F3F4F6;
+            color: #1F2937;
+        }
+
+        /* Chart Container Strict Styling */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        /* Timeline Styling (CSS Only - No SVG) */
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #E5E7EB;
+            z-index: 0;
+        }
+        
+        .timeline-dot {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            z-index: 10;
+            position: relative;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Sticky Navigation -->
+    <nav class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-black text-blue-600 tracking-tighter">NILS<span class="text-cyan-500">.audit</span></span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#diagnosis" class="text-gray-600 hover:text-blue-600 font-medium transition">Diagnosis</a>
+                    <a href="#competitors" class="text-gray-600 hover:text-blue-600 font-medium transition">Competitors</a>
+                    <a href="#roadmap" class="text-gray-600 hover:text-blue-600 font-medium transition">Roadmap</a>
+                    <a href="#action" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-500/30">Get Quote</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-blue-700 to-cyan-600 text-white pb-20 pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">
+                North India Life Sciences<br>
+                <span class="text-cyan-200">Digital Health Audit</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto mb-12 font-light">
+                A comprehensive analysis of Technical SEO, User Experience, and Market Position. 
+                We have identified critical gaps preventing organic growth and B2B conversions.
+            </p>
+            
+            <!-- Big Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 transform hover:-translate-y-1 transition duration-300">
+                    <div class="text-4xl font-bold text-cyan-300 mb-2">High</div>
+                    <div class="text-sm font-medium uppercase tracking-wide text-blue-100">SEO Impact Potential</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 transform hover:-translate-y-1 transition duration-300">
+                    <div class="text-4xl font-bold text-rose-300 mb-2">&gt;2.5s</div>
+                    <div class="text-sm font-medium uppercase tracking-wide text-blue-100">Current LCP Load</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 transform hover:-translate-y-1 transition duration-300">
+                    <div class="text-4xl font-bold text-cyan-300 mb-2">4</div>
+                    <div class="text-sm font-medium uppercase tracking-wide text-blue-100">Key Competitors</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 transform hover:-translate-y-1 transition duration-300">
+                    <div class="text-4xl font-bold text-white mb-2">90</div>
+                    <div class="text-sm font-medium uppercase tracking-wide text-blue-100">Days to Authority</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 pb-20">
+        
+        <!-- SECTION 1: TECH SEO DIAGNOSIS -->
+        <section id="diagnosis" class="mb-16">
+            <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+                <div class="border-l-4 border-blue-600 pl-4 mb-6">
+                    <h2 class="text-3xl font-bold text-gray-800">1. The Technical Diagnosis</h2>
+                    <p class="text-gray-600 mt-2">
+                        Our audit reveals significant technical friction. While the site is functional, issues with crawlability and page speed are invisible barriers to ranking. The chart below maps issues by **Difficulty to Fix** vs. **SEO Impact**.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                    <!-- Visualization: Bubble Chart -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-gray-50 rounded-xl p-4 border border-gray-100 shadow-inner">
+                            <div class="chart-container">
+                                <canvas id="techSeoChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Context Panel -->
+                    <div class="lg:col-span-1 space-y-6">
+                        <div class="bg-rose-50 border-l-4 border-rose-500 p-4 rounded-r-lg">
+                            <h3 class="font-bold text-rose-700">Critical Priority: Crawlability</h3>
+                            <p class="text-sm text-gray-700 mt-1">
+                                Nested categories (depth > 4) prevent bots from finding products. <br><strong>Fix:</strong> Flatten hierarchy.
+                            </p>
+                        </div>
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+                            <h3 class="font-bold text-blue-700">Quick Win: Image Opt</h3>
+                            <p class="text-sm text-gray-700 mt-1">
+                                Large JPEGs are killing load speed. <br><strong>Fix:</strong> Bulk convert to WebP & lazy-load.
+                            </p>
+                        </div>
+                        <p class="text-xs text-gray-500 italic">
+                            *Bubble size represents urgency. High Impact + Low Difficulty items (top left) are immediate targets.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: COMPETITOR LANDSCAPE & CONTENT -->
+        <section id="competitors" class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+            
+            <!-- Chart Card: Competitor Gap -->
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                        <span class="bg-cyan-100 text-cyan-600 p-2 rounded-lg mr-3 text-xl">02</span>
+                        Competitor Gap Analysis
+                    </h3>
+                    <p class="text-gray-600 mt-2 text-sm">
+                        Comparing North India Life Sciences against market leaders (Dabur, Patanjali). We lag significantly in **Content Depth** and **Trust Signals**.
+                    </p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="competitorRadarChart"></canvas>
+                </div>
+                <div class="mt-4 p-4 bg-gray-50 rounded-lg text-sm text-gray-600">
+                    <strong>Key Insight:</strong> Competitors dominate commercial keywords because they support products with rich content. We must close the "Trust Signal" gap by highlighting certifications.
+                </div>
+            </div>
+
+            <!-- Chart Card: Content Strategy -->
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                        <span class="bg-blue-100 text-blue-600 p-2 rounded-lg mr-3 text-xl">03</span>
+                        30-Day Content Mix
+                    </h3>
+                    <p class="text-gray-600 mt-2 text-sm">
+                        To regain authority, we cannot just list products. We must educate. Here is the requisite content distribution for the first month.
+                    </p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="contentDoughnutChart"></canvas>
+                </div>
+                 <div class="mt-4 p-4 bg-gray-50 rounded-lg text-sm text-gray-600">
+                    <strong>Strategy:</strong> "Product Blogs" target long-tail queries (e.g., "Liver Health"), while "Authority Articles" target B2B partners (e.g., "Manufacturing Standards").
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: PERFORMANCE METRICS -->
+        <section class="bg-white rounded-2xl shadow-xl p-8 mb-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Core Web Vitals: Speed Kills Conversions</h2>
+                    <p class="text-gray-600 mb-4">
+                        Current Largest Contentful Paint (LCP) is over 2.5s. In the FMCG B2B space, slow loading equals lost contracts. Our goal is sub-1.2s load times.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-sm text-gray-700">
+                            <span class="w-2 h-2 bg-rose-500 rounded-full mr-2"></span>
+                            Current: Shared Hosting, Uncompressed Images
+                        </li>
+                        <li class="flex items-center text-sm text-gray-700">
+                            <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                            Target: VPS, Cloudflare CDN, WebP Images
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="chart-container">
+                        <canvas id="performanceBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ACTION PLAN TIMELINE -->
+        <section id="roadmap" class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">The 90-Day Execution Roadmap</h2>
+            
+            <div class="relative pl-8 md:pl-0">
+                <!-- Vertical Line -->
+                <div class="timeline-line md:left-1/2 md:-ml-[2px]"></div>
+
+                <!-- 30 Days -->
+                <div class="relative md:flex md:justify-between mb-12 group">
+                    <div class="md:w-[45%] mb-4 md:mb-0 md:text-right">
+                        <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-blue-500 hover:shadow-lg transition">
+                            <h3 class="text-xl font-bold text-blue-600">Phase 1: Foundation</h3>
+                            <div class="text-sm font-bold text-gray-400 mb-2">Days 1-30</div>
+                            <p class="text-gray-600 mb-3">Technical Repair & Quick Wins</p>
+                            <ul class="text-sm text-gray-500 space-y-1 inline-block text-left">
+                                <li>• Fix Crawlability & Sitemap</li>
+                                <li>• Rewrite Homepage Meta/H1</li>
+                                <li>• Simplify Navigation</li>
+                                <li>• <strong>Highlight "Request Quote"</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="absolute left-[-2px] md:left-1/2 md:-ml-[22px] timeline-dot bg-blue-600 border-4 border-blue-100">
+                        30
+                    </div>
+                    <div class="md:w-[45%]"></div>
+                </div>
+
+                <!-- 60 Days -->
+                <div class="relative md:flex md:justify-between mb-12 group">
+                    <div class="md:w-[45%]"></div>
+                    <div class="absolute left-[-2px] md:left-1/2 md:-ml-[22px] timeline-dot bg-cyan-500 border-4 border-cyan-100">
+                        60
+                    </div>
+                    <div class="md:w-[45%] mt-4 md:mt-0">
+                         <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-cyan-500 hover:shadow-lg transition">
+                            <h3 class="text-xl font-bold text-cyan-600">Phase 2: Content Engine</h3>
+                            <div class="text-sm font-bold text-gray-400 mb-2">Days 31-60</div>
+                            <p class="text-gray-600 mb-3">Authority Building & Optimization</p>
+                            <ul class="text-sm text-gray-500 space-y-1">
+                                <li>• Launch 10 Product Blogs</li>
+                                <li>• Implement Schema Markup</li>
+                                <li>• A/B Test Hero Messaging</li>
+                                <li>• Optimize Core Web Vitals</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 90 Days -->
+                <div class="relative md:flex md:justify-between group">
+                    <div class="md:w-[45%] mb-4 md:mb-0 md:text-right">
+                        <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-gray-800 hover:shadow-lg transition">
+                            <h3 class="text-xl font-bold text-gray-800">Phase 3: Scale</h3>
+                            <div class="text-sm font-bold text-gray-400 mb-2">Days 61-90</div>
+                            <p class="text-gray-600 mb-3">Deep SEO & Competitor Attack</p>
+                            <ul class="text-sm text-gray-500 space-y-1 inline-block text-left">
+                                <li>• Internal Linking Silos</li>
+                                <li>• Competitor Gap Targeting</li>
+                                <li>• Finalize CDN Setup</li>
+                                <li>• Expand FAQ Sections</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="absolute left-[-2px] md:left-1/2 md:-ml-[22px] timeline-dot bg-gray-800 border-4 border-gray-300">
+                        90
+                    </div>
+                    <div class="md:w-[45%]"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section id="action" class="mt-20 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-3xl p-12 text-center text-white shadow-2xl">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Outperform the Competition?</h2>
+            <p class="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
+                The market is crowded, but your competitors have left the door open on technical SEO and content depth. Let's execute this plan.
+            </p>
+            <button class="bg-white text-blue-700 font-bold py-4 px-10 rounded-full hover:bg-gray-100 transition transform hover:scale-105 shadow-xl text-lg">
+                Initialize Action Plan
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-400 py-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>© 2024 North India Life Sciences Audit Report. Generated by Canvas Infographics.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Charts -->
+    <script>
+        // --- UTILITY: Label Wrapper (16 char limit) ---
+        function wrapLabel(label) {
+            const maxLen = 16;
+            if (label.length <= maxLen) return label;
+            
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length < maxLen) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- UTILITY: Tooltip Configuration (Prompt Requirement) ---
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: Tech SEO Bubble Chart (Difficulty vs Impact) ---
+        const ctxTech = document.getElementById('techSeoChart').getContext('2d');
+        
+        // Data prep with wrapping
+        const techRawLabels = ['Crawlability', 'Indexing', 'Site Architecture', 'Canonical Issues', 'JS Rendering', 'Core Web Vitals', 'Image Opt'];
+        const techWrappedLabels = techRawLabels.map(wrapLabel);
+
+        new Chart(ctxTech, {
+            type: 'bubble',
+            data: {
+                labels: techWrappedLabels, // Used for tooltip reference
+                datasets: [{
+                    label: 'Technical Issues',
+                    data: [
+                        { x: 5, y: 9, r: 15, labelRaw: 'Crawlability' },       // Med Diff, High Impact
+                        { x: 5, y: 8, r: 12, labelRaw: 'Indexing' },           // Med Diff, High Impact
+                        { x: 5, y: 7, r: 10, labelRaw: 'Site Arch' },          // Med Diff, High Impact
+                        { x: 4, y: 6, r: 8,  labelRaw: 'Canonicals' },         // Med Diff, Med Impact
+                        { x: 8, y: 6, r: 10, labelRaw: 'JS Rendering' },       // High Diff, Med Impact
+                        { x: 6, y: 9, r: 15, labelRaw: 'Web Vitals' },         // Med Diff, High Impact
+                        { x: 3, y: 8, r: 12, labelRaw: 'Image Opt' }           // Low Diff, High Impact
+                    ],
+                    backgroundColor: 'rgba(37, 99, 235, 0.6)', // Blue-600
+                    borderColor: 'rgba(37, 99, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Implementation Difficulty (1-10)' },
+                        min: 0, max: 10
+                    },
+                    y: {
+                        title: { display: true, text: 'SEO Impact (1-10)' },
+                        min: 0, max: 10
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                // Custom override for Bubble chart specifically to access raw label
+                                return tooltipItems[0].raw.labelRaw;
+                            },
+                            label: function(context) {
+                                return `Diff: ${context.raw.x}, Impact: ${context.raw.y}`;
+                            }
+                        }
+                    },
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // --- CHART 2: Competitor Radar Chart ---
+        const ctxRadar = document.getElementById('competitorRadarChart').getContext('2d');
+        
+        const radarRawLabels = ['Keyword Ranking', 'Content Depth', 'Navigation', 'Trust Signals', 'Mobile UX'];
+        const radarWrappedLabels = radarRawLabels.map(wrapLabel);
+
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: radarWrappedLabels,
+                datasets: [{
+                    label: 'North India Life Sciences',
+                    data: [3, 2, 4, 2, 5], // Low scores based on audit
+                    fill: true,
+                    backgroundColor: 'rgba(244, 63, 94, 0.2)', // Rose (Alert)
+                    borderColor: 'rgb(244, 63, 94)',
+                    pointBackgroundColor: 'rgb(244, 63, 94)',
+                }, {
+                    label: 'Competitor Avg',
+                    data: [8, 9, 7, 8, 8], // High scores based on audit
+                    fill: true,
+                    backgroundColor: 'rgba(6, 182, 212, 0.2)', // Cyan (Target)
+                    borderColor: 'rgb(6, 182, 212)',
+                    pointBackgroundColor: 'rgb(6, 182, 212)',
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { display: true },
+                        suggestedMin: 0,
+                        suggestedMax: 10
+                    }
+                },
+                plugins: {
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+
+        // --- CHART 3: Content Doughnut Chart ---
+        const ctxDoughnut = document.getElementById('contentDoughnutChart').getContext('2d');
+        
+        const contentRawLabels = ['Product Blogs', 'Authority Articles', 'FAQ Expansion', 'On-Page Optimization'];
+        const contentWrappedLabels = contentRawLabels.map(wrapLabel);
+
+        new Chart(ctxDoughnut, {
+            type: 'doughnut',
+            data: {
+                labels: contentWrappedLabels,
+                datasets: [{
+                    label: 'Content Plan Items',
+                    data: [10, 5, 8, 15], // Quantities based on 30-day plan
+                    backgroundColor: [
+                        '#2563EB', // Blue
+                        '#06B6D4', // Cyan
+                        '#1F2937', // Dark Grey
+                        '#93C5FD'  // Light Blue
+                    ],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: commonTooltipConfig,
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // --- CHART 4: Performance Bar Chart ---
+        const ctxBar = document.getElementById('performanceBarChart').getContext('2d');
+        
+        const barRawLabels = ['Largest Contentful Paint (LCP)']; // Single category comparison
+        const barWrappedLabels = barRawLabels.map(wrapLabel);
+
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: barWrappedLabels,
+                datasets: [{
+                    label: 'Current (sec)',
+                    data: [2.8],
+                    backgroundColor: '#F43F5E', // Rose
+                },
+                {
+                    label: 'Goal (sec)',
+                    data: [1.2],
+                    backgroundColor: '#10B981', // Emerald
+                }]
+            },
+            options: {
+                indexAxis: 'y', // Horizontal bar
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Time in Seconds' }
+                    }
+                },
+                plugins: {
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
